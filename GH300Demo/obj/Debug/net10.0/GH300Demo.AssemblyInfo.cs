@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GH300Demo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+569e010b47c574da19035d9a713712397176a4fb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+648a2ded15341a5ef8cbe4697c536d433f97a08f")]
 [assembly: System.Reflection.AssemblyProductAttribute("GH300Demo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GH300Demo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
