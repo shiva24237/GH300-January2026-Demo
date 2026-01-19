@@ -1,8 +1,145 @@
 ﻿@page
 @model PrivacyModel
 @{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Employee Directory";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<style>
+    .employee-container {
+        margin: 20px 0;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+    }
+    
+    .employee-table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .employee-table thead {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-weight: bold;
+    }
+    
+    .employee-table th {
+        padding: 15px;
+        text-align: left;
+        border: none;
+    }
+    
+    .employee-table td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .employee-table tbody tr:hover {
+        background-color: #f1f3f5;
+        transition: background-color 0.3s ease;
+    }
+    
+    .employee-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+    
+    h1 {
+        color: #333;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+    
+    .employee-count {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+    
+    .department-badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+    
+    .dept-engineering {
+        background-color: #d1ecf1;
+        color: #0c5460;
+    }
+    
+    .dept-sales {
+        background-color: #d4edda;
+        color: #155724;
+    }
+    
+    .dept-hr {
+        background-color: #fff3cd;
+        color: #856404;
+    }
+    
+    .dept-design {
+        background-color: #e2e3e5;
+        color: #383d41;
+    }
+    
+    .dept-finance {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+    
+    .dept-marketing {
+        background-color: #d1e7dd;
+        color: #0f5132;
+    }
+    
+    .dept-product {
+        background-color: #cfe2ff;
+        color: #084298;
+    }
+</style>
+
+<div class="employee-container">
+    <h1>@ViewData["Title"]</h1>
+    <p class="employee-count">Total Employees: <strong>@Model.Employees.Count</strong></p>
+    
+    <table class="employee-table">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Hiring Date</th>
+                <th>Department</th>
+                <th>Job Title</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var employee in Model.Employees)
+            {
+                var deptClass = employee.Department.ToLower() switch
+                {
+                    "engineering" => "dept-engineering",
+                    "sales" => "dept-sales",
+                    "human resources" => "dept-hr",
+                    "design" => "dept-design",
+                    "finance" => "dept-finance",
+                    "marketing" => "dept-marketing",
+                    "product management" => "dept-product",
+                    _ => "dept-marketing"
+                };
+                
+                <tr>
+                    <td>@employee.FirstName</td>
+                    <td>@employee.LastName</td>
+                    <td>@DateTime.Parse(employee.HiringDate).ToString("MMM dd, yyyy")</td>
+                    <td><span class="department-badge @deptClass">@employee.Department</span></td>
+                    <td>@employee.JobTitle</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

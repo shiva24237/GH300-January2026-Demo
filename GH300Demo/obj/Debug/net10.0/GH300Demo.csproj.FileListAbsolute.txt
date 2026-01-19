@@ -104,3 +104,4 @@
 /workspaces/GH300-January2026-Demo/GH300Demo/obj/Debug/net10.0/GH300Demo.pdb
 /workspaces/GH300-January2026-Demo/GH300Demo/obj/Debug/net10.0/GH300Demo.genruntimeconfig.cache
 /workspaces/GH300-January2026-Demo/GH300Demo/obj/Debug/net10.0/ref/GH300Demo.dll
+/workspaces/GH300-January2026-Demo/GH300Demo/bin/Debug/net10.0/sampledata.json
